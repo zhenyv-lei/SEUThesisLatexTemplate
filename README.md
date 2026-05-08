@@ -59,7 +59,7 @@ PS:  油猴（Tampermonkey）上有插件可以加速 GitHub 下载，比直接�
 
 <img src="https://aliyun-typora-img.oss-cn-beijing.aliyuncs.com/imgs/image-20220508200502093.png" alt="image-20220508200502093" style="zoom: 25%;" />
 
-3、配置编译器为 XeLaTex。
+3、配置编译器为 XeLaTeX，并将 TeX Live 版本设置为 `2021 (Legacy)`。
 
 <img src="https://aliyun-typora-img.oss-cn-beijing.aliyuncs.com/imgs/image-20220508200643837.png" alt="image-20220508200643837" style="zoom:33%;" />
 
@@ -69,9 +69,18 @@ PS:  油猴（Tampermonkey）上有插件可以加速 GitHub 下载，比直接�
 
 Overleaf 会记录每次修改，点击 History 就能看到，还可以还原每次修改。如果你无法生成 PDF，那么有几种可能：
 
-1. 你没有设置编译器为 「XeLaTex」
+1. 你没有设置编译器为「XeLaTeX」，或没有将 TeX Live 版本设置为 `2021 (Legacy)`。
 2. 编译时间过长，需要付费。如果你不想付费，那么你可以在本地配置 overleaf 的编译环境，这里不再展开。
 3. 本模版出了问题，你可以根据右侧的**红框提示**来进行修改，试试看能不能修复错误。修复不了的话，也可以提 Issue。
+
+如果 Overleaf 弹出如下错误：
+
+```text
+PDF Rendering Error
+Something went wrong while rendering this PDF. Please try recompiling the project from scratch, and if that doesn't help, follow our troubleshooting guide.
+```
+
+优先检查项目设置中的 `Compiler` 和 `TeX Live version`：将 `Compiler` 设置为 `XeLaTeX`，并将 `TeX Live version` 设置为 `2021 (Legacy)`，通常可以解决该问题。
 
 ### Mac 
 

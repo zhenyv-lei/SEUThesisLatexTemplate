@@ -308,6 +308,36 @@
 }
 
 %% Basic Data of the Thesis
+\newcommand{\@degreecategoryen}{Professional}
+\newcommand{\degreecategory}[1]{
+    \def\@degreecategoryarg{#1}
+    \def\@professionaldegree{professional}
+    \def\@academicdegree{academic}
+    \def\@professionaldegreecn{专业硕士}
+    \def\@academicdegreecn{学术硕士}
+    \ifx\@degreecategoryarg\@professionaldegree
+        \renewcommand{\@degreecategoryen}{Professional}
+        \engineertrue
+    \else
+        \ifx\@degreecategoryarg\@academicdegree
+            \renewcommand{\@degreecategoryen}{Academic}
+            \engineerfalse
+        \else
+            \ifx\@degreecategoryarg\@professionaldegreecn
+                \renewcommand{\@degreecategoryen}{Professional}
+                \engineertrue
+            \else
+                \ifx\@degreecategoryarg\@academicdegreecn
+                    \renewcommand{\@degreecategoryen}{Academic}
+                    \engineerfalse
+                \else
+                    \ClassError{seumasterthesis}{Unknown degree category `#1'}{Use \string\degreecategory{professional} or \string\degreecategory{academic}.}
+                \fi
+            \fi
+        \fi
+    \fi
+}
+
 \newcommand\degreetype[2]{
     \renewcommand\@degreetype{#1}
     \renewcommand\@degreetypeen{#2}
@@ -843,8 +873,7 @@
                 A Thesis Submitted to
             }\\
             {\universitynameeng}\\
-            % 修改4 -- Reanon, 专业硕士为 Professional，学术硕士为 Academic
-            {For the Professional Degree of \@degreetypeen}\\
+            {For the \@degreecategoryen{} Degree of \@degreetypeen}\\
 
             %% Author
             {\vspace{0.5in}}
